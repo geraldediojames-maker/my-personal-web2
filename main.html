@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diojames Geralde | Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #1a1a1a;
+            --bg-secondary: #2d2d2d;
+            --bg-tertiary: #3a3a3a;
+            --text-primary: #f0f0f0;
+            --text-secondary: #b0b0b0;
+            --accent: #ff6b6b;
+            --accent-hover: #ff5252;
+            --border: #404040;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-pic {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 30px;
+        }
+
+        .profile-pic img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+            transition: var(--transition);
+        }
+
+        .profile-pic img:hover {
+            transform: scale(1.08);
+            box-shadow: 0 15px 50px rgba(255, 107, 107, 0.3);
+        }
+
+        .profile-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, var(--accent), #ff8787);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .profile-header p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+        }
+
+        
+        .header-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .nav-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 28px;
+            background: var(--accent);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            border: 2px solid var(--accent);
+            cursor: pointer;
+        }
+
+        .nav-btn:hover {
+            background: var(--accent-hover);
+            border-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 107, 0.3);
+        }
+
+        .nav-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .nav-btn.secondary {
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+        }
+
+        .nav-btn.secondary:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        
+        .section {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section h2 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--accent);
+            color: var(--text-primary);
+        }
+
+        .section h3 {
+            font-size: 1.2rem;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .section p {
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+
+        .section ul {
+            list-style: none;
+            margin-left: 0;
+        }
+
+        .section ul li {
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            padding-left: 25px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .section ul li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .section ul li:hover {
+            color: var(--text-primary);
+            padding-left: 30px;
+        }
+
+        
+        a {
+            color: var(--accent);
+            text-decoration: none;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        a:hover {
+            color: var(--accent-hover);
+            text-decoration: underline;
+        }
+
+        
+        .clinic-container {
+            margin-top: 30px;
+        }
+
+        .clinic-img {
+            width: 100%;
+            max-width: 350px;
+            border-radius: 12px;
+            border: 2px solid var(--border);
+            margin: 20px 0;
+            transition: var(--transition);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .clinic-img:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(255, 107, 107, 0.2);
+        }
+
+        
+        .comment-section {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        .comment-section h3 {
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .comment-input-group {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .comment-input-group input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .comment-input-group input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+        }
+
+        .comment-input-group input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .comment-input-group button {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+
+        .comment-input-group button:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+        }
+
+        .comment-input-group button:active {
+            transform: translateY(0);
+        }
+
+        .comment-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .comment-item {
+            background: var(--bg-secondary);
+            border-left: 3px solid var(--accent);
+            padding: 15px;
+            margin-bottom: 12px;
+            border-radius: 6px;
+            animation: fadeIn 0.3s ease-out;
+            transition: var(--transition);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateX(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .comment-item:hover {
+            background: var(--bg-tertiary);
+            padding-left: 20px;
+        }
+
+        .comment-item p {
+            color: var(--text-secondary);
+            margin: 0;
+            word-wrap: break-word;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-secondary);
+            padding: 30px 15px;
+            font-style: italic;
+        }
+
+        
+        hr {
+            border: none;
+            border-top: 1px solid var(--border);
+            margin: 30px 0;
+        }
+
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            .profile-header h1 {
+                font-size: 1.8rem;
+            }
+
+            .section {
+                padding: 25px;
+            }
+
+            .section h2 {
+                font-size: 1.3rem;
+            }
+
+            .comment-input-group {
+                flex-direction: column;
+            }
+
+            .comment-input-group input {
+                min-width: 100%;
+            }
+
+            .profile-pic img {
+                width: 140px;
+                height: 140px;
+            }
+        }
+
+        
+        .comment-list::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .comment-list::-webkit-scrollbar-track {
+            background: var(--bg-secondary);
+            border-radius: 3px;
+        }
+
+        .comment-list::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .comment-list::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-hover);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        
+        <div class="profile-header">
+            <div class="profile-pic">
+                <img src="photo/dio.jpg" alt="Profile picture of Diojames Geralde">
+            </div>
+            <h1>Diojames Geralde</h1>
+            <p>Student | Fitness Enthusiast | Music Lover</p>
+            <div class="header-nav">
+                <a href="Gym.html" class="nav-btn">💪 Gym Journey</a>
+            </div>
+        </div>
+
+      
+        <section class="section">
+            <h2>About Me</h2>
+            <p>
+                Hello! I'm a student who enjoys spending my free time doing things I'm passionate about. 
+                I find balance between physical fitness, relaxation, and entertainment. Solo Leveling is 
+                one of my favorite series for its incredible action sequences and compelling storyline.
+            </p>
+
+            <h3>Hobbies & Interests</h3>
+            <ul>
+                <li>Going to the gym and staying fit</li>
+                <li>Enjoying quality sleep and rest</li>
+                <li>Listening to music and discovering new artists</li>
+                <li>Watching action and adventure series like Solo Leveling</li>
+            </ul>
+
+            <h3>Favorite Website</h3>
+            <p>
+                I spend a lot of time on 
+                <a href="https://www.tiktok.com" target="_blank" rel="noopener noreferrer">TikTok</a> 
+                discovering entertaining and inspiring content.
+            </p>
+        </section>
+
+        
+        <section class="section">
+            <h2>School Clinic Experience</h2>
+            
+            <div class="clinic-container">
+                <img src="photo/clinic.jpg" class="clinic-img" alt="School clinic room">
+
+                <h3>My Reflection</h3>
+                <p>
+                    During school hours, I suddenly developed a fever and felt incredibly weak and dizzy. 
+                    My teacher noticed my condition immediately and helped me without hesitation. I was 
+                    brought to the clinic for proper care and allowed to rest.
+                </p>
+
+                <p>
+                    The school nurse checked my temperature and ensured I was comfortable and safe. 
+                    This experience taught me the importance of having a supportive school community. 
+                    I felt relieved knowing I was being taken care of properly.
+                </p>
+
+                <h3>Key Moments</h3>
+                <ul>
+                    <li>Experiencing weakness and dizziness during school</li>
+                    <li>Teacher's immediate assistance and concern</li>
+                    <li>Professional care from the school nurse</li>
+                    <li>Recovery through proper rest and care</li>
+                    <li>Appreciation for school support systems</li>
+                </ul>
+            </div>
+
+           
+            <div class="comment-section">
+                <h3> Comments</h3>
+                
+                <div class="comment-input-group">
+                    <input 
+                        type="text" 
+                        id="commentInput" 
+                        placeholder="Share your thoughts about this experience..."
+                        aria-label="Comment input"
+                    >
+                    <button onclick="addComment()" aria-label="Post comment">Post</button>
+                </div>
+
+                <div class="comment-list" id="commentList">
+                    <div class="empty-state">No comments yet. Be the first to share!</div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        
+        let comments = JSON.parse(localStorage.getItem("clinicComments")) || [];
+
+        
+        function renderComments() {
+            const list = document.getElementById("commentList");
+            
+            if (comments.length === 0) {
+                list.innerHTML = '<div class="empty-state">No comments yet. Be the first to share!</div>';
+                return;
+            }
+
+            list.innerHTML = comments
+                .map((comment, index) => `
+                    <div class="comment-item" role="article">
+                        <p>💬 ${escapeHtml(comment)}</p>
+                    </div>
+                `)
+                .join("");
+            
+            // Persist to localStorage
+            localStorage.setItem("clinicComments", JSON.stringify(comments));
+        }
+
+      
+        function addComment() {
+            const input = document.getElementById("commentInput");
+            const text = input.value.trim();
+
+            if (text === "") {
+                input.focus();
+                return;
+            }
+
+            if (text.length > 500) {
+                alert("Comment must be 500 characters or less");
+                return;
+            }
+
+            comments.push(text);
+            input.value = "";
+            input.focus();
+            renderComments();
+        }
+
+        
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, char => map[char]);
+        }
+
+        
+        document.getElementById("commentInput").addEventListener("keypress", function(event) {
+            if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                addComment();
+            }
+        });
+
+        renderComments();
+    </script>
+</body>
+</html>
